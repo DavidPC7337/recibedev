@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width">
+
+ <title>Servicio que recibe y devuelve JSON</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 20px;
+    background-color: #121212;
+    color: white;
+}
+
+button{
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+}
+
+button:hover{
+    background-color: #555;
+}
+
+footer{
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px;
+    color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+ <h1>Servicio que recibe y devuelve JSON</h1>
+
+ <p><button id="boton">Envía y recibe JSON</button></p>
+
+ <script type="module">
+
+  import { consume } from "./libclienteweb/consume.js"
+  import { enviaJsonRecibeJson } from "./libclienteweb/enviaJsonRecibeJson.js"
+  import { muestraError } from "./libclienteweb/muestraError.js"
+
+  boton.addEventListener("click", procesaJson)
+
+  async function procesaJson() {
+   try {
+    const datos = {
+     saludo: "Hola",
+     nombre: "pp"
+    }
+    const respuesta = await consume(
+     enviaJsonRecibeJson(
+      "api/json.php", datos))
+    const json =
+     await respuesta.json()
+    alert(json)
+   } catch (error) {
+    muestraError(error)
+   }
+  }
+
+ </script>
+
+<footer>
+    <p>&copy; 2026 Ocampo García David Alexander</p>
+</footer>
+
+</body>
+
+</html>
